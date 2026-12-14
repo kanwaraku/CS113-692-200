@@ -133,3 +133,64 @@ for loop --
     %02d คือพิมพ์จำนวนเต็มให้กว้าง 2 ช่อง ถ้าไม่ถึงจะเติม 0 ข้างหน้า
 
     อยากใช้ค่าพาย จะต้องใช้ <math.h> โดยใช้ M_PI ในการเรียก
+
+##  WEEK-3
+
+    int add(int a, int b){
+        a = a * 10;
+        int result = a + b;
+        return result;
+    }
+
+    int main(){
+        int a = 3;
+        int x = add(a, 4);
+        printf("x = %d, a = %d\n", x, a);
+    }
+
+output -> x = 34, a = 3
+ที่ a = 3 เพราะมันใีการกำหนดค่าไว้ใน block นั้นแล้ว หากไม่มี มันจะย้อนไปที่ global
+
+add = function name
+int a, int b = parameter
+ทั้งหมดในส่วนของฟังก์ชันเรียกว่า function signature
+type ที่ return จะต้องเป็นอันเดียวกับที่กำหนดไว้
+พอทำส่วนของฟังก์ชั่นเสร็จ ตัว memory นั้น จะถูก mark ว่าไม่มีคนจองแล้ว
+return ไม่จำเป็นต้องอยู่ท้ายประโยค แต่หาก return แล้วฟังก์ชั่้นจะหยุดทำงาน
+
+    int c = 10;
+    int add(int a, int b){
+        a = a * c;
+        int result = a + b;
+        return result;
+    }
+
+    int main(){
+        int a = 3;
+        int c = 100;
+        int x = add(a, 4);
+        printf("x = %d, a = %d\n", x, a);
+    }
+
+ค่า x จะเป็น 304
+เราไม่ควรกำหนดค่าไว้ใน global หากไม่จำเป็น
+
+    void printLine(int n);
+
+void เป็น return type พิเศษ ซึ่งจะบอกว่าฟังก์ชั่นนี้ไม่ return อะไร ทั้งหมดนี้เรียกว่า function prototype
+หากมีการเขียนฟังก์ชั่นนี้โดยไม่ประกาศ (เขียนแบบด้านบนแต่เป็นฟังก์ชั่นที่มีการคืนค่าอะไรบางอย่าง) มาก่อน จะเกิด error (อันนี้เขียนแบบเดาๆ T__T)
+
+function recursive เขียนคล้ายๆ loop
+สมมติว่าจะหา 5! มันจะค่อยๆแตกลงมาเป็น 5 * 4! -- 5 * 4 * 3! -- 5 * ... * 1! พอเรากำหนดให้หยุดที่ 1 มันก็จะหยุด
+หรือเช่น (((1 * 2)* 3)* 4)
+
+    int factorial(int n){
+        if (n <= 1){
+        }
+        return n * factorial(n-1);
+    }
+    int main(){
+        printf("%d\n", factorial(5));
+    }
+
+อันนี้คือตัวอย่าง 5! ข้อเสียคือมันช้าและกิน memory หากตัวเลขเยอะมากๆ
